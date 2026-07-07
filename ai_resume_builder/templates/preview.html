@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Preview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="resume-page">
+
+    <h1 class="resume-name">{{ resume.name }}</h1>
+    <p class="resume-contact">{{ resume.email }} | {{ resume.phone }}</p>
+
+    <div class="section">
+        <h2>PROFESSIONAL SUMMARY</h2>
+        <p>{{ resume.summary }}</p>
+    </div>
+
+    <div class="section">
+        <h2>EDUCATION</h2>
+        <p>{{ resume.education }}</p>
+    </div>
+
+    <div class="section">
+        <h2>TECHNICAL SKILLS</h2>
+        <p>{{ resume.skills }}</p>
+    </div>
+
+    <div class="section">
+        <h2>PROJECTS</h2>
+        <p>{{ resume.projects }}</p>
+    </div>
+
+    {% if resume.experience %}
+    <div class="section">
+        <h2>EXPERIENCE / INTERNSHIP</h2>
+        <p>{{ resume.experience }}</p>
+    </div>
+    {% endif %}
+
+    {% if resume.custom_fields %}
+        {% for field in resume.custom_fields %}
+        <div class="section">
+            <h2>{{ field.title|upper }}</h2>
+            <p>{{ field.value }}</p>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="button-area">
+
+        <form action="/edit" method="POST">
+
+            <input type="hidden" name="name" value="{{ resume.name }}">
+            <input type="hidden" name="email" value="{{ resume.email }}">
+            <input type="hidden" name="phone" value="{{ resume.phone }}">
+            <input type="hidden" name="education" value="{{ resume.education }}">
+            <input type="hidden" name="skills" value="{{ resume.skills }}">
+            <input type="hidden" name="projects" value="{{ resume.projects }}">
+            <input type="hidden" name="experience" value="{{ resume.experience }}">
+
+            {% if resume.custom_fields %}
+                {% for field in resume.custom_fields %}
+                    <input type="hidden" name="custom_title[]" value="{{ field.title }}">
+                    <input type="hidden" name="custom_value[]" value="{{ field.value }}">
+                {% endfor %}
+            {% endif %}
+
+            <button type="submit" class="edit-btn">Edit Resume</button>
+
+        </form>
+
+        <form action="/download" method="POST">
+
+            <input type="hidden" name="name" value="{{ resume.name }}">
+            <input type="hidden" name="email" value="{{ resume.email }}">
+            <input type="hidden" name="phone" value="{{ resume.phone }}">
+            <input type="hidden" name="education" value="{{ resume.education }}">
+            <input type="hidden" name="skills" value="{{ resume.skills }}">
+            <input type="hidden" name="projects" value="{{ resume.projects }}">
+            <input type="hidden" name="experience" value="{{ resume.experience }}">
+            <input type="hidden" name="summary" value="{{ resume.summary }}">
+
+            {% if resume.custom_fields %}
+                {% for field in resume.custom_fields %}
+                    <input type="hidden" name="custom_title[]" value="{{ field.title }}">
+                    <input type="hidden" name="custom_value[]" value="{{ field.value }}">
+                {% endfor %}
+            {% endif %}
+
+            <button type="submit">Download Resume PDF</button>
+
+        </form>
+
+        <a href="/create" class="create-link">Create Another Resume</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
